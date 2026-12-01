@@ -8,8 +8,8 @@
   <link rel="stylesheet" href="assets/style.css">
   <link rel="stylesheet" href="assets/style-v2.css">
   <link rel="stylesheet" href="assets/theme-glass-matrix.css">
-  <link rel="stylesheet" href="assets/front-layout-fixes.css">
-  <script src="assets/app.js" defer></script>
+  <link rel="stylesheet" href="assets/front-layout-fixes.css?v=category-panel-5">
+  <script src="assets/app.js?v=category-panel-5" defer></script>
 </head>
 <body>
   <div class="sticky-zone">
@@ -20,6 +20,9 @@
       <label class="search"><span>⌕</span><input id="search" type="search" placeholder="搜索项目、描述或标签…" autocomplete="off"><kbd>/</kbd></label>
       <button class="icon-btn" id="themeBtn" title="切换主题" aria-label="切换主题">◐</button>
     </div>
+  <section id="moreCategories" class="category-panel" aria-label="更多分类" tabindex="-1" hidden>
+    <div id="moreCategoryGrid" class="category-panel-grid"></div>
+  </section>
   </header>
   <div class="container fixed-container">
     <section class="intro">
