@@ -9,7 +9,7 @@
   <link rel="stylesheet" href="assets/style-v2.css">
   <link rel="stylesheet" href="assets/theme-glass-matrix.css">
   <link rel="stylesheet" href="assets/front-layout-fixes.css?v=category-panel-5">
-  <script src="assets/app.js?v=category-panel-5" defer></script>
+  <script src="assets/app.js?v=global-search" defer></script>
 </head>
 <body>
   <div class="sticky-zone">

@@ -64,9 +64,37 @@ function layoutCategories(){
   if (!overflowCategories.length) setCategoryPanel(false);
   else if (!categoryPanel.hidden) updateCategoryPanel();
 }
-function filtered(){const q=normalize(state.query);let list=state.projects.filter(p=>((state.category==='all'&&isCommon(p))||p.category_id===state.category)&&(!q||normalize([p.name,p.description,...p.tags].join(' ')).includes(q)));if(state.category==='all')list.sort((a,b)=>Number(b.is_featured)-Number(a.is_featured)||Number(b.click_count)-Number(a.click_count));return state.category==='all'?list.slice(0,8):list}
+function filtered(query){
+  if (query) {
+    return state.projects.filter(project =>
+      normalize([project.name, project.description, ...project.tags].join(' ')).includes(query)
+    );
+  }
+  if (state.category !== 'all') {
+    return state.projects.filter(project => project.category_id === state.category);
+  }
+  return state.projects.filter(isCommon)
+    .sort((a,b) => Number(b.is_featured)-Number(a.is_featured) || Number(b.click_count)-Number(a.click_count))
+    .slice(0,8);
+}
 function card(p){const category=state.categories.find(c=>c.id===p.category_id);return `<article class="card" tabindex="0" data-open="${p.id}"><div class="card-accent"></div><div class="card-top"><div class="card-icon">${escapeHtml(p.icon)}</div><div class="card-tools"><span class="category-label">${escapeHtml(category?.name||'项目')}</span></div></div><h3>${escapeHtml(p.name)}<span class="open-arrow">↗</span></h3><p class="card-desc">${escapeHtml(p.description||'暂无项目描述')}</p><div class="card-footer"><div class="tags">${p.tags.slice(0,2).map(t=>`<span class="tag">${escapeHtml(t)}</span>`).join('')}</div><span class="env ${p.environment}">${p.environment==='online'?'线上':'本地'}</span></div></article>`}
-function render(){const list=filtered();$('#projectGrid').innerHTML=list.map(card).join('');$('#empty').hidden=list.length>0;$('#projectGrid').hidden=!list.length;$('#projectCount').textContent=state.projects.length;$('#categoryCount').textContent=state.categories.length;$('#resultCount').textContent=`${list.length} 项`;$('#listTitle').textContent=state.category==='all'?'常用项目':state.categories.find(c=>c.id===state.category)?.name||'项目';$('#empty b').textContent=state.category==='all'?'还没有常用项目':'没有找到匹配的项目';$('#empty span').textContent=state.category==='all'?'请先从分类中打开项目，或在后台勾选“添加到前台常用”':'试试其他关键词或分类';renderCategories()}
+function render(){
+  const query = normalize(state.query);
+  const list = filtered(query);
+  const showCommon = !query && state.category === 'all';
+  $('#projectGrid').innerHTML = list.map(card).join('');
+  $('#empty').hidden = list.length > 0;
+  $('#projectGrid').hidden = !list.length;
+  $('#projectCount').textContent = state.projects.length;
+  $('#categoryCount').textContent = state.categories.length;
+  $('#resultCount').textContent = `${list.length} 项`;
+  $('#listTitle').textContent = query ? '全站搜索结果' :
+    showCommon ? '常用项目' : state.categories.find(c => c.id === state.category)?.name || '项目';
+  $('#empty b').textContent = showCommon ? '还没有常用项目' : '没有找到匹配的项目';
+  $('#empty span').textContent = showCommon ? '请先从分类中打开项目，或在后台勾选“添加到前台常用”' :
+    query ? '试试其他关键词' : '试试其他关键词或分类';
+  renderCategories();
+}
 function toast(msg){const el=$('#toast');el.textContent=msg;el.classList.add('show');clearTimeout(toast.t);toast.t=setTimeout(()=>el.classList.remove('show'),2200)}
 function project(id){return state.projects.find(p=>p.id===Number(id))}
 function chooseCategory(button){
@@ -90,7 +118,11 @@ categoryGrid.addEventListener('click', event => {
   if (category) chooseCategory(category);
 });
 document.addEventListener('click',e=>{if(!categoryPanel.hidden&&!e.target.closest('#categories, #moreCategories'))setCategoryPanel(false);const open=e.target.closest('[data-open]');if(open){const p=project(open.dataset.open);window.open(p.url,'_blank','noopener');p.click_count=Number(p.click_count||0)+1;fetch('api.php?action=track',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({id:p.id}),keepalive:true}).catch(()=>{})}});
-$('#search').addEventListener('input',e=>{state.query=e.target.value;render()});
+$('#search').addEventListener('input', event => {
+  state.query = event.target.value;
+  render();
+  $('.project-container').scrollTop = 0;
+});
 function syncThemeIcon(){const dark=document.documentElement.dataset.theme==='dark';$('#themeBtn').textContent=dark?'☀':'☾';$('#themeBtn').title=dark?'切换为浅色主题':'切换为深色主题'}
 $('#themeBtn').addEventListener('click',()=>{const next=document.documentElement.dataset.theme==='dark'?'light':'dark';document.documentElement.dataset.theme=next;localStorage.setItem('devhub:theme',next);syncThemeIcon()});
 document.documentElement.dataset.theme=localStorage.getItem('devhub:theme')|| (matchMedia('(prefers-color-scheme:dark)').matches?'dark':'light');syncThemeIcon();
