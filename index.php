@@ -9,7 +9,7 @@
   <link rel="stylesheet" href="assets/style-v2.css">
   <link rel="stylesheet" href="assets/theme-glass-matrix.css">
   <link rel="stylesheet" href="assets/front-layout-fixes.css?v=compact-intro">
-  <link rel="stylesheet" href="assets/site-footer.css">
+  <link rel="stylesheet" href="assets/site-footer.css?v=page-bottom">
   <script src="assets/app.js?v=global-search" defer></script>
 </head>
 <body class="navigation-page">
@@ -35,8 +35,8 @@
   </div>
   <main class="container project-container">
     <section class="project-section"><div class="grid" id="projectGrid"></div><div id="empty" class="empty" hidden><div>⌕</div><b>没有找到匹配的项目</b><span>试试其他关键词或分类</span></div></section>
+    <?php require __DIR__ . '/partials/site-footer.php'; ?>
   </main>
-  <?php require __DIR__ . '/partials/site-footer.php'; ?>
 
   <div class="toast" id="toast" role="status"></div>
   <noscript>此页面需要启用 JavaScript。</noscript>

@@ -1,43 +1,62 @@
 .site-footer {
+  position: relative;
   display: flex;
   flex-wrap: wrap;
   align-items: center;
   justify-content: center;
-  gap: 2px 18px;
+  gap: 4px 14px;
   margin: 0;
-  padding: 8px 12px;
+  padding: 34px 0 4px;
   color: var(--muted, #576681);
   font-size: 12px;
   line-height: 1.5;
   text-align: center;
 }
 
-.site-footer a {
-  color: inherit;
-  text-decoration: underline;
-  text-underline-offset: .18em;
+.site-footer::before {
+  position: absolute;
+  inset: 22px 0 auto;
+  border-top: 1px solid color-mix(in srgb, var(--muted, #576681) 23%, transparent);
+  content: "";
 }
 
-.navigation-page > .site-footer {
-  flex: none;
-  border-top: 1px solid color-mix(in srgb, var(--muted) 16%, transparent);
+.site-footer-contact strong {
+  font-weight: 600;
+  font-variant-numeric: tabular-nums;
 }
 
-.admin-page-content {
+.site-footer-contact {
+  border-inline-start: 1px solid color-mix(in srgb, currentColor 30%, transparent);
+  padding-inline-start: 14px;
+  white-space: nowrap;
+}
+
+.navigation-page .project-container, .admin-page-content {
   display: flex;
   flex-direction: column;
-  padding-bottom: 14px;
 }
 
-.admin-page-content > .site-footer {
-  margin-top: auto;
-  padding-top: 24px;
+.navigation-page .project-section { flex: none; }
+.project-container > .site-footer, .admin-page-content > .site-footer {
+  flex: none;
+  margin-block-start: auto;
 }
 
-body.login-page {
-  grid-template-rows: 1fr auto;
-  overflow-y: auto;
+.admin-page-content { padding-bottom: 14px; }
+
+@media (max-width: 980px) {
+  body.navigation-page { display: flex; min-height: 100dvh; }
 }
 
+@media (max-width: 900px) {
+  .admin-page-content { min-height: calc(100dvh - 66px); }
+}
+
+body.login-page { grid-template-rows: 1fr auto; overflow-y: auto; }
 .login-page main { margin-block: 24px; }
-.login-page > .site-footer { position: relative; z-index: 2; }
+.login-page > .site-footer { z-index: 2; width: min(420px, calc(100% - 36px)); padding-bottom: 18px; }
+
+@media (max-width: 430px) {
+  .site-footer { flex-direction: column; }
+  .site-footer-contact { border: 0; padding-inline-start: 0; }
+}
