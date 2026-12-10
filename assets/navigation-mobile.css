@@ -1,0 +1,57 @@
+@media (max-width: 980px) {
+  .navigation-page .topbar { height: auto; min-height: 0; gap: 7px 14px; padding: 9px 13px 6px; }
+  .navigation-page .categories { flex: 0 0 100%; height: 34px; }
+  .navigation-page .fixed-container { width: 100%; }
+}
+
+@media (max-width: 760px) {
+  .navigation-page .topbar { width: calc(100% - 20px); gap: 6px 8px; }
+  .navigation-page .brand { gap: 6px; font-size: 13px; }
+  .navigation-page .brand small { display: none; }
+  .navigation-page .sanqi-brand-mark { width: 35px; height: 29px; padding: 4px; }
+  .navigation-page .header-actions { flex: 1; justify-content: flex-end; gap: 6px; min-width: 0; }
+  .navigation-page .search, .navigation-page .search:focus-within {
+    width: min(100%, 200px); min-width: 0; height: 32px; padding-inline: 7px; gap: 4px;
+  }
+  .navigation-page .search input { display: block; min-width: 0; font-size: 12px; }
+  .navigation-page .search kbd { display: none; }
+  .navigation-page .search input::placeholder { text-overflow: ellipsis; }
+  .navigation-page .icon-btn { flex: 0 0 30px; width: 30px; height: 32px; }
+  .navigation-page .cat-btn, .navigation-page .more-btn { padding: 7px 9px; font-size: 12px; }
+  .navigation-page .more-btn { height: 32px; }
+  .navigation-page .container { padding-inline: 12px; }
+  .navigation-page .intro {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) auto;
+    align-items: center;
+    gap: 10px;
+    padding-bottom: 8px;
+  }
+  .navigation-page .intro h1 { margin: 4px 0 0; font-size: clamp(20px, 5.4vw, 35px); line-height: 1.15; }
+  .navigation-page .intro h1 span { display: inline-block; margin-inline-start: 0; }
+  .navigation-page .eyebrow { letter-spacing: .08em; }
+  .navigation-page .intro-copy > p:last-child, .navigation-page .overview-foot { display: none; }
+  .navigation-page .overview-card {
+    width: auto; min-height: 0; padding: 5px 8px 8px; gap: 2px;
+    border-radius: 13px; backdrop-filter: none;
+  }
+  .navigation-page .overview-label { gap: 5px; font-size: 10px; }
+  .navigation-page .overview-label .overview-lock { width: 29px; height: 29px; }
+  .navigation-page .overview-card .stats { gap: 6px; justify-content: space-between; }
+  .navigation-page .overview-card .stats strong { font-size: 21px; }
+  .navigation-page .overview-card .stats span { font-size: 9px; white-space: nowrap; }
+  .navigation-page .overview-card .stats > i { height: 17px; }
+  .navigation-page .project-container .grid { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 8px; }
+  .navigation-page .project-container .grid[hidden] { display: none; }
+  .navigation-page .project-container .card {
+    min-height: 135px; height: auto; padding: 10px; border-radius: 14px;
+    contain-intrinsic-size: auto 135px;
+  }
+  .navigation-page .card-icon { flex: 0 0 29px; width: 29px; height: 29px; }
+  .navigation-page .card-top { gap: 4px; }
+  .navigation-page .card-tools { min-width: 0; }
+  .navigation-page .category-label { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+  .navigation-page .card h3 { margin-top: 7px; overflow-wrap: anywhere; }
+  .navigation-page .card-footer { gap: 4px; }
+  .navigation-page .tags { min-width: 0; }
+}

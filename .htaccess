@@ -3,7 +3,7 @@ Options -Indexes
 
 <IfModule mod_rewrite.c>
     RewriteEngine On
-    RewriteRule ^data(?:/|$) - [F,L,NC]
+    RewriteRule ^(?:\.data|data|\.git)(?:/|$) - [F,L,NC]
     RewriteRule ^(?:config|db|auth)\.php$ - [F,L,NC]
 </IfModule>
 

@@ -52,6 +52,11 @@ function migrate(PDO $pdo): void
             value TEXT NOT NULL,
             updated_at TEXT NOT NULL DEFAULT CURRENT_TIMESTAMP
         );
+        CREATE TABLE IF NOT EXISTS internal_login_attempts (
+            client TEXT PRIMARY KEY,
+            started_at INTEGER NOT NULL,
+            attempts INTEGER NOT NULL
+        );
         SQL);
 
     $columns = $pdo->query('PRAGMA table_info(projects)')->fetchAll(PDO::FETCH_COLUMN, 1);
@@ -74,7 +79,43 @@ function migrate(PDO $pdo): void
         foreach (seed_projects() as $row) $project->execute($row);
         $pdo->commit();
     }
+    if (getenv('NAV_INTERNAL_PASSWORD_HASH')) ensure_internal_category($pdo);
     $pdo->exec('PRAGMA optimize;');
+}
+
+function internal_password_hash(): string
+{
+    $stmt = db()->prepare('SELECT value FROM settings WHERE key = ?');
+    $stmt->execute(['internal_password_hash']);
+    return (string) ($stmt->fetchColumn() ?: getenv('NAV_INTERNAL_PASSWORD_HASH'));
+}
+
+function ensure_internal_category(PDO $pdo): void
+{
+    $category = $pdo->prepare(
+        'INSERT OR IGNORE INTO categories(id,name,icon,sort_order)
+         VALUES(?,?,?,(SELECT COALESCE(MAX(sort_order),0)+10 FROM categories))'
+    );
+    $category->execute([INTERNAL_CATEGORY_ID, '后台管理', '🔒']);
+}
+
+function save_internal_password(string $password): void
+{
+    $hash = password_hash($password, PASSWORD_DEFAULT);
+    $pdo = db();
+    $pdo->beginTransaction();
+    try {
+        ensure_internal_category($pdo);
+        $stmt = $pdo->prepare(
+            'INSERT INTO settings(key,value) VALUES(?,?)
+             ON CONFLICT(key) DO UPDATE SET value=excluded.value,updated_at=CURRENT_TIMESTAMP'
+        );
+        $stmt->execute(['internal_password_hash', $hash]);
+        $pdo->commit();
+    } catch (Throwable $e) {
+        $pdo->rollBack();
+        throw $e;
+    }
 }
 
 function seed_projects(): array

@@ -32,16 +32,31 @@ function clean_category(array $data, bool $editing = false): array {
 try {
     $pdo = db(); $method = $_SERVER['REQUEST_METHOD']; $action = $_GET['action'] ?? 'list';
     if ($method === 'GET' && $action === 'list') {
-        $categories = $pdo->query('SELECT id,name,icon FROM categories ORDER BY sort_order,name')->fetchAll();
-        $projects = $pdo->query('SELECT id,name,url,icon,description,category_id,tags,environment,is_featured,click_count,last_opened_at FROM projects ORDER BY sort_order,id')->fetchAll();
+        $scope = $_GET['scope'] ?? 'public';
+        if ($scope !== 'public' && $scope !== 'admin') {
+            respond(['ok'=>false,'message'=>'请求范围无效'],400);
+        }
+        if ($scope === 'admin' && !is_admin()) {
+            respond(['ok'=>false,'message'=>'登录已失效，请重新登录'],401);
+        }
+        $includeInternal = $scope === 'admin' ? 1 : 0;
+        $categoryList = $pdo->prepare('SELECT id,name,icon FROM categories WHERE CAST(? AS INTEGER) = 1 OR id <> ? ORDER BY sort_order,name');
+        $categoryList->execute([$includeInternal, INTERNAL_CATEGORY_ID]);
+        $categories = $categoryList->fetchAll();
+        $projectList = $pdo->prepare(
+            'SELECT id,name,url,icon,description,category_id,tags,environment,is_featured,click_count,last_opened_at
+             FROM projects WHERE CAST(? AS INTEGER) = 1 OR category_id <> ? ORDER BY sort_order,id'
+        );
+        $projectList->execute([$includeInternal, INTERNAL_CATEGORY_ID]);
+        $projects = $projectList->fetchAll();
         foreach ($projects as &$p) $p['tags'] = json_decode($p['tags'], true) ?: [];
         respond(['ok'=>true,'categories'=>$categories,'projects'=>$projects]);
     }
     if ($method === 'POST' && $action === 'track') {
         $id = (int)(input()['id'] ?? 0);
         if ($id < 1) throw new InvalidArgumentException('项目编号无效');
-        $stmt = $pdo->prepare('UPDATE projects SET click_count=click_count+1,last_opened_at=CURRENT_TIMESTAMP WHERE id=?');
-        $stmt->execute([$id]);
+        $stmt = $pdo->prepare('UPDATE projects SET click_count=click_count+1,last_opened_at=CURRENT_TIMESTAMP WHERE id=? AND category_id<>?');
+        $stmt->execute([$id, INTERNAL_CATEGORY_ID]);
         if ($stmt->rowCount() !== 1) throw new InvalidArgumentException('项目不存在');
         respond(['ok'=>true]);
     }
@@ -108,6 +123,7 @@ try {
     }
     if ($method === 'DELETE' && $action === 'delete_category') {
         $id = trim((string)($_GET['id'] ?? ''));
+        if ($id === INTERNAL_CATEGORY_ID) throw new InvalidArgumentException('这是系统保护分类，不能删除');
         $count = $pdo->prepare('SELECT COUNT(*) FROM projects WHERE category_id=?'); $count->execute([$id]);
         if ((int)$count->fetchColumn() > 0) throw new InvalidArgumentException('该分类下仍有项目，请先移动或删除这些项目');
         $stmt = $pdo->prepare('DELETE FROM categories WHERE id=?'); $stmt->execute([$id]);
