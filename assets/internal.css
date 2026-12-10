@@ -104,6 +104,7 @@ body.internal-page {
   border-bottom: 1px solid #4e63872b;
 }
 .internal-title h1 { margin: 0; }
+.internal-title > p { margin-inline-start: auto; text-align: end; white-space: nowrap; }
 .internal-projects .internal-card-area {
   flex: none;
   padding: 0;

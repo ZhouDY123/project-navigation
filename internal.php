@@ -79,7 +79,7 @@ $escape = static fn(string $value): string => htmlspecialchars($value, ENT_QUOTE
     <link rel="stylesheet" href="assets/front-layout-fixes.css?v=compact-intro">
     <link rel="stylesheet" href="assets/navigation-mobile.css">
   <?php endif; ?>
-  <link rel="stylesheet" href="assets/internal.css?v=shared-cards">
+  <link rel="stylesheet" href="assets/internal.css?v=project-count-right">
   <link rel="stylesheet" href="assets/site-footer.css?v=page-bottom">
 </head>
 <body class="internal-page<?= $unlocked ? ' internal-page--projects' : '' ?>">
