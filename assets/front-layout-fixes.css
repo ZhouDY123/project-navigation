@@ -82,3 +82,32 @@ html[data-theme=dark] .category-panel { background: #202644; }
 .project-container .card-footer{padding-top:7px}
 .project-container .tag{padding:3px 6px;font-size:9px}
 @media(max-width:760px){.project-container .card{height:166px;min-height:166px}}
+
+/* Compact introduction leaves more room for project cards. */
+.navigation-page .fixed-container { padding-top: 12px; }
+.navigation-page .intro {
+  align-items: center;
+  gap: 24px;
+  padding-bottom: 10px;
+}
+.navigation-page .intro-copy { padding-block: 0; }
+.navigation-page .intro h1 {
+  margin: 7px 0 6px;
+  font-size: clamp(30px, 4vw, 47px);
+}
+.navigation-page .intro-copy > p:last-child { font-size: 13px; line-height: 1.55; }
+.navigation-page .overview-card {
+  min-height: 124px;
+  gap: 7px;
+  padding: 12px 18px;
+}
+.navigation-page .overview-card .stats strong { font-size: 30px; }
+.navigation-page .overview-card .stats > i { height: 28px; }
+.navigation-page .overview-foot { padding-top: 6px; }
+.navigation-page .fixed-list-head { padding-bottom: 8px; }
+.navigation-page .project-container { padding-top: 12px; padding-bottom: 26px; }
+
+@media (max-width: 760px) {
+  .navigation-page .intro { align-items: stretch; gap: 10px; }
+  .navigation-page .overview-card { min-height: 112px; padding: 10px 14px; }
+}

@@ -8,10 +8,11 @@
   <link rel="stylesheet" href="assets/style.css">
   <link rel="stylesheet" href="assets/style-v2.css">
   <link rel="stylesheet" href="assets/theme-glass-matrix.css">
-  <link rel="stylesheet" href="assets/front-layout-fixes.css?v=category-panel-5">
+  <link rel="stylesheet" href="assets/front-layout-fixes.css?v=compact-intro">
+  <link rel="stylesheet" href="assets/site-footer.css">
   <script src="assets/app.js?v=global-search" defer></script>
 </head>
-<body>
+<body class="navigation-page">
   <div class="sticky-zone">
   <header class="topbar">
     <a class="brand" href="./" aria-label="返回三奇项目导航首页"><span class="brand-mark sanqi-brand-mark"><img src="assets/sanqi-logo-cropped.png" alt="三奇 3Q"></span><span class="brand-title">三奇<span class="brand-dot" aria-hidden="true">●</span>项目导航<small>SANQI PROJECT NAVIGATION</small></span></a>
@@ -35,6 +36,7 @@
   <main class="container project-container">
     <section class="project-section"><div class="grid" id="projectGrid"></div><div id="empty" class="empty" hidden><div>⌕</div><b>没有找到匹配的项目</b><span>试试其他关键词或分类</span></div></section>
   </main>
+  <?php require __DIR__ . '/partials/site-footer.php'; ?>
 
   <div class="toast" id="toast" role="status"></div>
   <noscript>此页面需要启用 JavaScript。</noscript>
